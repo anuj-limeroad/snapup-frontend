@@ -1,0 +1,55 @@
+require 'json'
+require Pod::Executable.execute_command('node', ['-p', 'require.resolve("react-native/scripts/react_native_pods.rb", {paths: [process.argv[1]]})', __dir__]).strip
+
+platform :ios, '13.4'  # Ensure this matches your deployment target
+
+prepare_react_native_project!
+
+# Ensure proper linkage for frameworks if USE_FRAMEWORKS is set
+linkage = ENV['USE_FRAMEWORKS']
+if linkage
+  Pod::UI.puts "Configuring Pod with #{linkage}ally linked Frameworks".green
+  use_frameworks! :linkage => linkage.to_sym
+end
+
+target 'SnapUp' do
+  config = use_native_modules!
+
+  # Configure React Native dependencies
+  use_react_native!(
+    :path => config[:reactNativePath],
+    :app_path => "#{Pod::Config.instance.installation_root}/..",
+    :hermes_enabled => true  # Ensure Hermes is enabled if required
+  )
+
+  # Firebase dependencies with modular headers
+  pod 'FirebaseCore', :modular_headers => true
+  pod 'Firebase', :modular_headers => true
+  pod 'FirebaseCoreInternal', :modular_headers => true
+  pod 'GoogleUtilities', :modular_headers => true
+
+  # Additional dependencies (you can add more as needed)
+  # pod 'OtherDependency', 'version'
+
+  target 'SnapUpTests' do
+    inherit! :complete
+    # Pods for testing
+  end
+
+  post_install do |installer|
+    # Handle React Native post-installation steps
+    react_native_post_install(
+      installer,
+      config[:reactNativePath],
+      :mac_catalyst_enabled => false  # Set to true if you're building for Mac Catalyst
+    )
+
+    # Uncomment if you are using Flipper for debugging purposes
+    # flipper_post_install(installer)
+
+    # Workaround for M1/M2 Macs for arm64 simulator builds
+    installer.pods_project.build_configurations.each do |config|
+      config.build_settings['EXCLUDED_ARCHS[sdk=iphonesimulator*]'] = 'arm64'
+    end
+  end
+end

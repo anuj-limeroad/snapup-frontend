@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "787226066214",
+    "project_id": "snapup-64a8a",
+    "storage_bucket": "snapup-64a8a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:787226066214:android:11a0f4f9bd5cb05cd855e7",
+        "android_client_info": {
+          "package_name": "com.snapups"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "787226066214-a6lrrcddj43tbnk98k0khbocatqamp8l.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.snapups",
+            "certificate_hash": "77eca927a195cdabb2e740a20f8f60f288400def"
+          }
+        },
+        {
+          "client_id": "787226066214-68jkmkd036s5vkv4gft6k8kbeh98nuc7.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDFLM3sJeoErgXYV0cXldFg2xRsgeLZQU0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "787226066214-68jkmkd036s5vkv4gft6k8kbeh98nuc7.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
