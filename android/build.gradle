@@ -39,4 +39,14 @@ allprojects {
     }
 }
 
+subprojects { subproject ->
+    subproject.afterEvaluate {
+        if (subproject.name == 'react-native-vision-camera') {
+            subproject.dependencies {
+                implementation 'androidx.lifecycle:lifecycle-common:2.8.7'
+            }
+        }
+    }
+}
+
 apply plugin: "com.facebook.react.rootproject"
