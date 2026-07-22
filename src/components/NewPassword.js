@@ -24,6 +24,7 @@ import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view
 import { AppUtils } from '../utils/AppUtils';
 import { useDispatch } from 'react-redux';
 import { setLoader } from '../redux/Reducers/tempData';
+import { API_BASE_URL } from '../config';
 
 // Responsiveness-Code-Start
 const { width, height } = Dimensions.get('window');
@@ -80,7 +81,7 @@ else if(confirmPassword?.trim()?.length==0){
 dispatch(setLoader(true))
     try {
       const response = await axios.post(
-        'https://backendapi.snapup.life/api/update-password',
+        `${API_BASE_URL}/update-password`,
         {
           newPassword,
           confirmPassword,

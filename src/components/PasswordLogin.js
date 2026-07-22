@@ -32,6 +32,7 @@ import userData, {
   setUser,
 } from '../redux/Reducers/userData';
 import {setLoader} from '../redux/Reducers/tempData';
+import { API_BASE_URL } from '../config';
 
 const {width, height} = Dimensions.get('window');
 const responsiveWidth = percentage => {
@@ -84,7 +85,7 @@ const PasswordLogin = () => {
     dispatch(setLoader(true));
     try {
       const response = await fetch(
-        'https://backendapi.snapup.life/api/login',
+        `${API_BASE_URL}/login`,
         {
           method: 'POST',
           headers: {

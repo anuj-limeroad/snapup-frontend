@@ -24,6 +24,7 @@ import Toast from 'react-native-toast-message';
 import { AppUtils } from '../utils/AppUtils';
 import { useDispatch } from 'react-redux';
 import { setLoader } from '../redux/Reducers/tempData';
+import { API_BASE_URL } from '../config';
 
 // Responsiveness Code Start
 const {width, height} = Dimensions.get('window');
@@ -91,7 +92,7 @@ const dispatch=useDispatch()
     dispatch(setLoader(true))
     try {
       const response = await fetch(
-        'https://backendapi.snapup.life/api/signup',
+        `${API_BASE_URL}/signup`,
         {
           method: 'POST',
           headers: {

@@ -25,6 +25,7 @@ import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
 import {AppUtils} from '../utils/AppUtils';
 import {useDispatch, useSelector} from 'react-redux';
 import {setLoader} from '../redux/Reducers/tempData';
+import { API_BASE_URL } from '../config';
 
 // Responsiveness-Code-Start
 const {width, height} = Dimensions.get('window');
@@ -78,7 +79,7 @@ const VerifyOtp = () => {
     dispatch(setLoader(true));
     try {
       const response = await axios.post(
-        'https://backendapi.snapup.life/api/verify-otp',
+        `${API_BASE_URL}/verify-otp`,
         {otp},
         {
           headers: {

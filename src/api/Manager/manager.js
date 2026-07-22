@@ -1,6 +1,8 @@
 import { create } from 'apisauce';
+import { API_BASE_URL } from '../config';
+
 const api = create({
-  baseURL: 'https://backendapi.snapup.life/api/',
+  baseURL: `${API_BASE_URL}/`,
   timeout: 20000,
 });
 

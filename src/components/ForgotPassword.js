@@ -23,6 +23,7 @@ import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
 import {AppUtils} from '../utils/AppUtils';
 import { useDispatch } from 'react-redux';
 import { setLoader } from '../redux/Reducers/tempData';
+import { API_BASE_URL } from '../config';
 
 // Responsiveness-Code-Start
 const {width, height} = Dimensions.get('window');
@@ -64,7 +65,7 @@ const dispatch=useDispatch()
     dispatch(setLoader(true))
     try {
       const response = await axios.post(
-        'https://backendapi.snapup.life/api/forget-password', //forget-Password API
+        `${API_BASE_URL}/forget-password`,
         {email},
         {
           headers: {
